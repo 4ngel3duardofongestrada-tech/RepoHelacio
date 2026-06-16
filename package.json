@@ -1,0 +1,30 @@
+{
+  "name": "proyecto-helacio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sistema de gestión de cobertura de eventos para UMAD e IMM",
+  "main": "backend/index.ts",
+  "scripts": {
+    "dev:backend": "tsx watch backend/index.ts",
+    "db:migrate": "npx prisma migrate dev",
+    "db:studio": "npx prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@prisma/client": "^5.22.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.0.0",
+    "prisma": "^5.22.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "resend": "^6.12.4"
+  }
+}

@@ -1,0 +1,78 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Plantel {
+  UMAD_ZAVALETA
+  IMM_ZAVALETA
+  IMM_CENTRO
+}
+
+enum EventStatus {
+  PENDIENTE
+  APROBADO
+  CANCELADO
+  FINALIZADO
+}
+
+enum Prioridad {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+model Solicitud {
+  id                String       @id @default(uuid())
+  areaDepartamento  String
+  responsable       String
+  contacto          String       
+  nombreEvento      String
+  fechaEvento       DateTime
+  horaInicio        DateTime
+  horaTermino       DateTime
+  lugar             String
+  publicoObjetivo   String
+  autoridades       String
+  descripcion       String
+  objetivoCobertura String
+  materiales        String[]     
+  fechaEnvio        DateTime     @default(now())
+  plantel           Plantel
+  status            EventStatus  @default(PENDIENTE)
+  prioridad         Prioridad    @default(MEDIA)
+  googleCalendarId  String?
+  proveedores       ProveedorOnEvent[]
+  encuesta          Encuesta?
+}
+
+model Proveedor {
+  id       String             @id @default(uuid())
+  nombre   String
+  correo   String             @unique
+  rol      String             
+  eventos  ProveedorOnEvent[]
+}
+
+model ProveedorOnEvent {
+  solicitudId String
+  proveedorId String
+  solicitud   Solicitud @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  proveedor   Proveedor @relation(fields: [proveedorId], references: [id], onDelete: Cascade)
+
+  @@id([solicitudId, proveedorId])
+}
+
+model Encuesta {
+  id           String    @id @default(uuid())
+  solicitudId  String    @unique
+  solicitud    Solicitud @relation(fields: [solicitudId], references: [id])
+  satisfaccion Int       
+  comentarios  String?
+  creadoEn     DateTime  @default(now())
+}

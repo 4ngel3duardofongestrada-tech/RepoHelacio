@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-umad-blue: #003b95;
+  --color-umad-lightblue: #0056b3;
+  --color-umad-red: #e31b23;
+  --color-umad-gray: #f8fafc;
+}
+
+body {
+  background-color: var(--color-umad-gray);
+  font-family: 'Inter', sans-serif;
+}
+
